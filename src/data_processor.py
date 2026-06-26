@@ -1,5 +1,8 @@
 from statistics import mean, median, stdev
 
+from src.shared.collections import group_into_lists, ordered_unique
+from src.shared.validation import require_positive
+
 
 def flatten(nested_list):
     result = []
@@ -12,34 +15,20 @@ def flatten(nested_list):
 
 
 def chunk(lst, size):
-    if size <= 0:
-        raise ValueError("Chunk size must be positive")
+    require_positive(size, "Chunk size")
     return [lst[i:i + size] for i in range(0, len(lst), size)]
 
 
 def unique(lst):
-    seen = set()
-    result = []
-    for item in lst:
-        if item not in seen:
-            seen.add(item)
-            result.append(item)
-    return result
+    return ordered_unique(lst)
 
 
 def group_by(lst, key_func):
-    groups = {}
-    for item in lst:
-        key = key_func(item)
-        if key not in groups:
-            groups[key] = []
-        groups[key].append(item)
-    return groups
+    return group_into_lists(lst, key_func)
 
 
 def moving_average(data, window_size):
-    if window_size <= 0:
-        raise ValueError("Window size must be positive")
+    require_positive(window_size, "Window size")
     if window_size > len(data):
         raise ValueError("Window size cannot exceed data length")
     result = []
@@ -74,12 +63,7 @@ def merge_dicts(*dicts):
 
 
 def invert_dict(d):
-    inverted = {}
-    for key, value in d.items():
-        if value not in inverted:
-            inverted[value] = []
-        inverted[value].append(key)
-    return inverted
+    return group_into_lists(d.keys(), lambda k: d[k])
 
 
 def deep_get(d, keys, default=None):

@@ -1,15 +1,17 @@
 import re
 from datetime import datetime
 
+from src.shared.validation import matches_pattern
+
 
 def is_valid_email(email):
     pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
-    return bool(re.match(pattern, email))
+    return matches_pattern(pattern, email)
 
 
 def is_valid_url(url):
     pattern = r'^https?://[a-zA-Z0-9.-]+(?:\.[a-zA-Z]{2,})(?:/[^\s]*)?$'
-    return bool(re.match(pattern, url))
+    return matches_pattern(pattern, url)
 
 
 def is_valid_ip(ip):
@@ -31,7 +33,7 @@ def is_valid_ip(ip):
 def is_valid_phone(phone):
     cleaned = re.sub(r'[\s\-\(\)]', '', phone)
     pattern = r'^\+?1?\d{10,15}$'
-    return bool(re.match(pattern, cleaned))
+    return matches_pattern(pattern, cleaned)
 
 
 def is_valid_date(date_str, fmt='%Y-%m-%d'):
@@ -74,7 +76,7 @@ def is_valid_credit_card(number):
 
 def is_valid_hex_color(color):
     pattern = r'^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$'
-    return bool(re.match(pattern, color))
+    return matches_pattern(pattern, color)
 
 
 def validate_range(value, min_val=None, max_val=None):

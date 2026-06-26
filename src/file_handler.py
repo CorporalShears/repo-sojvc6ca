@@ -2,6 +2,8 @@ import json
 import csv
 import os
 
+from src.shared.filesystem import ensure_parent_dirs
+
 
 def read_text(filepath):
     with open(filepath, 'r') as f:
@@ -9,7 +11,7 @@ def read_text(filepath):
 
 
 def write_text(filepath, content):
-    os.makedirs(os.path.dirname(filepath) or '.', exist_ok=True)
+    ensure_parent_dirs(filepath)
     with open(filepath, 'w') as f:
         f.write(content)
 
@@ -20,7 +22,7 @@ def read_json(filepath):
 
 
 def write_json(filepath, data, indent=2):
-    os.makedirs(os.path.dirname(filepath) or '.', exist_ok=True)
+    ensure_parent_dirs(filepath)
     with open(filepath, 'w') as f:
         json.dump(data, f, indent=indent)
 
@@ -34,7 +36,7 @@ def read_csv(filepath):
 def write_csv(filepath, data, fieldnames=None):
     if not data:
         return
-    os.makedirs(os.path.dirname(filepath) or '.', exist_ok=True)
+    ensure_parent_dirs(filepath)
     if fieldnames is None:
         fieldnames = list(data[0].keys())
     with open(filepath, 'w', newline='') as f:
@@ -44,7 +46,7 @@ def write_csv(filepath, data, fieldnames=None):
 
 
 def append_text(filepath, content):
-    os.makedirs(os.path.dirname(filepath) or '.', exist_ok=True)
+    ensure_parent_dirs(filepath)
     with open(filepath, 'a') as f:
         f.write(content)
 
