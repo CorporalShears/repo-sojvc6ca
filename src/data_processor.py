@@ -4,11 +4,18 @@ from src.shared.collections import group_into_lists, ordered_unique
 from src.shared.validation import require_positive
 
 
-def flatten(nested_list):
+MAX_FLATTEN_DEPTH = 100
+
+
+def flatten(nested_list, _depth=0):
+    if _depth > MAX_FLATTEN_DEPTH:
+        raise ValueError(
+            f"Nesting exceeds maximum depth of {MAX_FLATTEN_DEPTH}"
+        )
     result = []
     for item in nested_list:
         if isinstance(item, list):
-            result.extend(flatten(item))
+            result.extend(flatten(item, _depth + 1))
         else:
             result.append(item)
     return result

@@ -66,17 +66,6 @@ class TestDivide:
             divide(10, 0)
 
 
-class TestPower:
-    def test_positive_exponent(self):
-        assert power(2, 3) == 8
-
-    def test_zero_exponent(self):
-        assert power(5, 0) == 1
-
-    def test_negative_exponent(self):
-        assert power(2, -1) == 0.5
-
-
 class TestSqrt:
     def test_perfect_square(self):
         assert sqrt(9) == 3.0
@@ -109,6 +98,30 @@ class TestFactorial:
     def test_float_raises(self):
         with pytest.raises(ValueError):
             factorial(3.5)
+
+
+    def test_excessive_input_raises(self):
+        with pytest.raises(ValueError, match="must not exceed"):
+            factorial(1001)
+
+
+class TestPower:
+    def test_positive_exponent(self):
+        assert power(2, 3) == 8
+
+    def test_zero_exponent(self):
+        assert power(5, 0) == 1
+
+    def test_negative_exponent(self):
+        assert power(2, -1) == 0.5
+
+    def test_excessive_exponent_raises(self):
+        with pytest.raises(ValueError, match="must not exceed"):
+            power(2, 10001)
+
+    def test_excessive_negative_exponent_raises(self):
+        with pytest.raises(ValueError, match="must not exceed"):
+            power(2, -10001)
 
 
 class TestGcd:

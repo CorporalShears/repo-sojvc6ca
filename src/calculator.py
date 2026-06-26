@@ -19,7 +19,14 @@ def divide(a, b):
     return a / b
 
 
+MAX_EXPONENT = 10000
+
+
 def power(base, exponent):
+    if abs(exponent) > MAX_EXPONENT:
+        raise ValueError(
+            f"Exponent magnitude must not exceed {MAX_EXPONENT}"
+        )
     return base ** exponent
 
 
@@ -29,9 +36,17 @@ def sqrt(n):
     return math.sqrt(n)
 
 
+MAX_FACTORIAL_INPUT = 1000
+
+
 def factorial(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Factorial is only defined for non-negative integers")
+    if n > MAX_FACTORIAL_INPUT:
+        raise ValueError(
+            f"Input must not exceed {MAX_FACTORIAL_INPUT} to prevent "
+            "excessive resource consumption"
+        )
     if n == 0:
         return 1
     result = 1
