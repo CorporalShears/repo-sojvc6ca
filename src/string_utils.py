@@ -1,13 +1,16 @@
 import re
 from collections import Counter
 
+from src.shared.collections import ordered_unique
+from src.shared.text import clean_for_comparison
+
 
 def reverse_string(s):
     return s[::-1]
 
 
 def is_palindrome(s):
-    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    cleaned = clean_for_comparison(s)
     return cleaned == cleaned[::-1]
 
 
@@ -24,13 +27,7 @@ def count_consonants(s):
 
 
 def remove_duplicates(s):
-    seen = set()
-    result = []
-    for char in s:
-        if char not in seen:
-            seen.add(char)
-            result.append(char)
-    return ''.join(result)
+    return ''.join(ordered_unique(s))
 
 
 def truncate(s, max_length, suffix='...'):
@@ -45,8 +42,8 @@ def word_frequency(text):
 
 
 def is_anagram(s1, s2):
-    clean1 = re.sub(r'[^a-zA-Z]', '', s1).lower()
-    clean2 = re.sub(r'[^a-zA-Z]', '', s2).lower()
+    clean1 = clean_for_comparison(s1, pattern=r'[^a-zA-Z]')
+    clean2 = clean_for_comparison(s2, pattern=r'[^a-zA-Z]')
     return sorted(clean1) == sorted(clean2)
 
 
