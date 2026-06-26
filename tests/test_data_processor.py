@@ -26,6 +26,13 @@ class TestFlatten:
     def test_deeply_nested(self):
         assert flatten([[[1]], [[2]], [[3]]]) == [1, 2, 3]
 
+    def test_excessive_depth_raises(self):
+        nested = [1]
+        for _ in range(101):
+            nested = [nested]
+        with pytest.raises(ValueError, match="maximum depth"):
+            flatten(nested)
+
 
 class TestChunk:
     def test_even_split(self):

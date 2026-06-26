@@ -6,7 +6,7 @@ import pytest
 
 from src.shared.collections import ordered_unique, group_into_lists
 from src.shared.validation import matches_pattern, require_positive
-from src.shared.filesystem import ensure_parent_dirs
+from src.shared.filesystem import ensure_parent_dirs, sanitize_path
 from src.shared.text import clean_for_comparison
 
 
@@ -77,6 +77,32 @@ class TestEnsureParentDirs:
     def test_existing_directory_no_error(self, tmp_path):
         filepath = str(tmp_path / "file.txt")
         ensure_parent_dirs(filepath)
+
+
+class TestSanitizePath:
+    def test_resolves_path(self, tmp_path):
+        result = sanitize_path(str(tmp_path / "file.txt"))
+        assert os.path.isabs(result)
+
+    def test_rejects_null_bytes(self):
+        with pytest.raises(ValueError, match="null bytes"):
+            sanitize_path("/tmp/evil\x00.txt")
+
+    def test_base_dir_allows_subpath(self, tmp_path):
+        result = sanitize_path(str(tmp_path / "sub" / "file.txt"), base_dir=str(tmp_path))
+        assert result.startswith(str(tmp_path.resolve()))
+
+    def test_base_dir_rejects_traversal(self, tmp_path):
+        with pytest.raises(ValueError, match="escapes base directory"):
+            sanitize_path(str(tmp_path / ".." / "etc" / "passwd"), base_dir=str(tmp_path))
+
+    def test_base_dir_rejects_absolute_escape(self, tmp_path):
+        with pytest.raises(ValueError, match="escapes base directory"):
+            sanitize_path("/etc/passwd", base_dir=str(tmp_path))
+
+    def test_no_base_dir_allows_any_path(self):
+        result = sanitize_path("/tmp/anything")
+        assert os.path.isabs(result)
 
 
 class TestCleanForComparison:
